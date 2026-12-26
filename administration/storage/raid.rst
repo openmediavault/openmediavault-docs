@@ -15,7 +15,6 @@ Create
 	   :header: "Level", "Name", "Min. Disks", "Redundancy", "Growable"
 	   :widths: 3, 3, 3, 3, 3
 
-	   "Linear", "JBOD", "2", "No", "No"
 	   "0", "Stripe", "2", "No", "No"
 	   "1", "Mirror", "2", "Yes", "Yes"
 	   "5", "RAID5", "3", "Yes", "Yes"
@@ -24,6 +23,7 @@ Create
 
 .. note::
 	* RAID4 and FAULTY levels are not supported in the |webui|.
+	* Linear/JBOD is not supported in the |webui| since |omv| 8 because it has been deprecated in Linux kernel 6.8+.
 	* RAID1+0 is possible by stripping two mirrors. The create window should display both mirrors if they do not have any filesystem signatures yet.
 
 Detail

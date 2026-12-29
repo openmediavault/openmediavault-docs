@@ -19,9 +19,9 @@ lines:
 Build the HTML code
 -------------------
 
-	$ make autobuild
+	$ make serve
 
-Now open <http://localhost:8080/> in your browser to view the documentation.
+Now open <http://localhost:8088/> in your browser to view the documentation.
 Any changes to the documentation code will be rendered now immediatelly.
 
 Cleanup the HTML code

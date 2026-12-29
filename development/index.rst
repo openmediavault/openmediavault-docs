@@ -11,3 +11,4 @@ Development
 	howitworks
 	tools/index
 	plugins
+	dashboard_widgets

@@ -119,16 +119,20 @@ Example:
 dashboard.d
 -----------
 
-The following dashboard widget types are available:
+This directory contains the manifest files of the dashboard widgets. A
+manifest describes a widget declaratively, including its data source and
+appearance. The following widget types are available for plugins:
 
-- grid
+- chart (doughnut and gauge charts)
 - datatable
+- grid
+- livechart
 - rrd
-- chart
 - text
 - value
 
-The available properties of each type can be found in the corresponding `model <https://github.com/openmediavault/openmediavault/blob/master/deb/openmediavault/workbench/src/app/core/components/dashboard/models/dashboard-widget-config.model.ts>`_.
+An overview of widget types, data sources, templates, translations and
+examples for all widget types can be found in :doc:`dashboard_widgets`.
 
 Example:
 
@@ -141,23 +145,25 @@ Example:
       permissions:
         role:
           - admin
-      title: _("CPU Usage")
+      title: _("CPU Utilization")
       type: chart
+      reloadPeriod: 5000
+      dataSource:
+        kind: request
+        service: System
+        method: getCpuStats
       chart:
         type: gauge
         min: 0
         max: 100
         displayValue: true
-        request:
-          service: System
-          method: getInformation
         label:
           formatter: template
           formatterConfig: "{{ value | tofixed(1) }}%"
         dataConfig:
-          - label: Usage
-            prop: cpuUsage
-            backgroundColor: "#4cd964"
+          - label: _("Utilization")
+            prop: utilization
+            backgroundColor: "#5dacdf"
 
 Check out the `Dashboard widgets <https://github.com/openmediavault/openmediavault/tree/master/deb/openmediavault/usr/share/openmediavault/workbench/dashboard.d>`_ that are delivered with |omv| for more examples.
 

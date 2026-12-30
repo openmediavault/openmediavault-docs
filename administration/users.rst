@@ -182,6 +182,58 @@ The available access levels are:
     For more advanced control over filesystem permissions, please refer to the :ref:`Access Control List (ACL) <access-control-list-acl>` section in the :doc:`shared folders </administration/storage/sharedfolders>` documentation.
 
 
+.. _webgui_admin_account:
+
+Additional Web Interface Administrator
+=======================================
+
+The default |webui| administrator is the ``admin`` system account created by
+the |omv| package. It has no home directory, uses ``/usr/sbin/nologin`` as its
+shell and is a member of the ``openmediavault-admin`` system group. Being a
+system account, it is not listed on the *Users* page and can neither be edited
+nor deleted there.
+
+Every user that is a member of the ``openmediavault-admin`` group gets full
+administrator permissions in the |webui|. To create an alternative
+administrator account:
+
+#. Change the password of the default ``admin`` account if you have not done
+   so already.
+#. Open ``Users > Users`` and select *Create*.
+#. Enter a name and a password. Keep the shell at ``/usr/sbin/nologin`` unless
+   the account needs SSH access.
+#. Under *Groups* add the group ``openmediavault-admin``. This is a system
+   group and therefore not listed on the *Groups* page, but it can still be
+   assigned to users.
+#. Optionally add SSH public keys if remote access is required.
+#. Save the user and apply the pending configuration changes.
+#. Log in with the new account in a separate browser session and verify that
+   you have full administrator access.
+
+.. warning::
+
+    Members of the ``openmediavault-admin`` group have full administrator
+    access to the |webui|. Protect the credentials of such accounts accordingly.
+
+To grant administrator permissions to an existing non-system user, add the
+``openmediavault-admin`` group to the user via *Edit* and log out and back in
+afterwards.
+
+.. note::
+
+    Do not delete or rename the default ``admin`` account. Several components
+    rely on it, so keep it as a fallback. If you want to disable its web login,
+    do so only after successfully testing the new administrator account::
+
+        usermod --lock admin
+
+    It can be re-enabled with::
+
+        usermod --unlock admin
+
+    Do not create administrator accounts directly with :command:`useradd` on
+    the command line, see :ref:`Manual management <manual_user_management>`.
+
 Technical details
 =================
 
@@ -197,7 +249,10 @@ This ensures, for example, that the *Samba* user database is updated when a user
     - The user profile information (except password) is also stored in the
       internal |omv| database, along with the public keys.
     - A non-privileged user can become a |webui| administrator by adding them
-      to the ``openmediavault-admin`` group.
+      to the ``openmediavault-admin`` group. See :ref:`Additional Web Interface
+      Administrator <webgui_admin_account>`.
+
+.. _manual_user_management:
 
 Manual management
 -----------------

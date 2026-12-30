@@ -40,6 +40,7 @@ Can I give administrator privileges to non-privileged users to access the web co
 	`openvpn plugin <https://github.com/OpenMediaVault-Plugin-Developers/openmediavault-openvpn>`_
 	by `omv-extras.org <https://omv-extras.org>`_.
 	A non-privileged user can become a |webui| administrator by adding them to the ``openmediavault-admin`` group.
+	See :ref:`Additional Web Interface Administrator <webgui_admin_account>` for details.
 
 I cannot read out SMART data for my storage device?
 ---------------------------------------------------

@@ -11,7 +11,7 @@ The web interface keeps rejecting my credentials.
 
 I only see a few items in the web interface interface like the user section of Access Rights Management.
 --------------------------------------------------------------------------------------------------------
-	You did not login as the admin user. This is the only user that can access everything.
+	You did not login as an administrator. Only the ``admin`` user and members of the ``openmediavault-admin`` group can access everything.
 
 I get an error every time I post in the forum especially if it is a long post and/or has links to external pages.
 -----------------------------------------------------------------------------------------------------------------

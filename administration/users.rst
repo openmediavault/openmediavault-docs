@@ -184,17 +184,17 @@ The available access levels are:
 
 .. _webgui_admin_account:
 
-Additional Web Interface Administrator
-=======================================
+Additional Workbench Administrator
+==================================
 
-The default |webui| administrator is the ``admin`` system account created by
-the |omv| package. It has no home directory, uses ``/usr/sbin/nologin`` as its
-shell and is a member of the ``openmediavault-admin`` system group. Being a
-system account, it is not listed on the *Users* page and can neither be edited
-nor deleted there.
+The |omv| |webui| is called *Workbench*. The default Workbench
+administrator is the ``admin`` system account created by the |omv| package. It
+has no home directory, uses ``/usr/sbin/nologin`` as its shell and is a member
+of the ``openmediavault-admin`` system group. Being a system account, it is not
+listed on the *Users* page and can neither be edited nor deleted there.
 
 Every user that is a member of the ``openmediavault-admin`` group gets full
-administrator permissions in the |webui|. To create an alternative
+administrator permissions in the Workbench. To create an alternative
 administrator account:
 
 #. Change the password of the default ``admin`` account if you have not done
@@ -213,7 +213,7 @@ administrator account:
 .. warning::
 
     Members of the ``openmediavault-admin`` group have full administrator
-    access to the |webui|. Protect the credentials of such accounts accordingly.
+    access to the Workbench. Protect the credentials of such accounts accordingly.
 
 To grant administrator permissions to an existing non-system user, add the
 ``openmediavault-admin`` group to the user via *Edit* and log out and back in
@@ -249,7 +249,7 @@ This ensures, for example, that the *Samba* user database is updated when a user
     - The user profile information (except password) is also stored in the
       internal |omv| database, along with the public keys.
     - A non-privileged user can become a |webui| administrator by adding them
-      to the ``openmediavault-admin`` group. See :ref:`Additional Web Interface
+      to the ``openmediavault-admin`` group. See :ref:`Additional Workbench
       Administrator <webgui_admin_account>`.
 
 .. _manual_user_management:

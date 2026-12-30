@@ -34,6 +34,9 @@ First time use:
 
     For ARM images the root password is the same as admin password.
 
+    See :ref:`Additional Web Interface Administrator <webgui_admin_account>`
+    for creating an alternative administrator account.
+
     .. note::
        |omv| will enable SSH access for the user ``root`` by default to be
        able to access a headless system in case of a broken installation or

@@ -41,7 +41,9 @@ Installer
 	prompted to select location, language and root password. The installer will
 	pick the first available disk to deploy the the OS. You will create a root
 	password, but you will be able to create other (administrator) accounts for
-	SSH and |webui| use after first reboot.
+	SSH and |webui| use after first reboot. See :ref:`Additional Web Interface
+	Administrator <webgui_admin_account>` for creating an alternative
+	administrator account.
 
 	Once the installer finished the system will reboot, make sure you remove the
 	installer and select BIOS to boot from the disk where |omv| was installed.
